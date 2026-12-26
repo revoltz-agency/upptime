@@ -22,7 +22,16 @@ async function main() {
   const { sites } = yaml.load(fs.readFileSync('.upptimerc.yml', 'utf8'));
   if (sites.length !== 7 || new Set(sites.map(s => s.url)).size !== 7)
     throw new Error('Expected seven distinct sites');
-  const rows = await Promise.all(sites.map(check));
+  const group = process.argv[2];
+  if (!['render', 'pages'].includes(group))
+    throw new Error('Usage: node check.js render|pages');
+
+  // Only verified GitHub Pages hosts may run every five minutes.
+  const pages = new Set(['revoltz.cc', 'revoltz-ai.github.io']);
+  const selected = sites.filter(site =>
+    pages.has(new URL(site.url).hostname) === (group === 'pages'));
+  if (!selected.length) throw new Error('No sites selected for ' + group);
+  const rows = await Promise.all(selected.map(check));
   const report = ['| Site | Status | HTTP attempts |', '|---|---|---|', ...rows, ''].join('\n');
   console.log(report);
   if (process.env.GITHUB_STEP_SUMMARY)

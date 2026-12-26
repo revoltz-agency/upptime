@@ -1,10 +1,19 @@
 # Revoltz HTTP monitoring
 
-[Upptime checks](https://github.com/revoltz-agency/upptime/actions/workflows/uptime.yml) runs on a five-minute schedule and on manual dispatch. GitHub can delay or drop scheduled runs. Open a run summary for all seven results. A green job means the checks finished, even if a site is down. No response bodies are published.
+Two read-only workflows share the same seven targets.
 
-The workflow reads [.upptimerc.yml](.upptimerc.yml) with strict HTTP 200 and no redirects. It uses the compiled [Upptime HTTP helper and dependencies](https://github.com/upptime/uptime-monitor/tree/17c74eaa2fc19ae2eb08c8d609a70d759a487f45/dist/helpers) in vendor/upptime under the [original MIT license](LICENSE.upptime). The local wrapper runs checks concurrently and omits the stock updater, which can create issues. The token has read-only contents access. No history pushes, incident issues, notifications or Pages deployment. GitHub account preferences govern GitHub's own workflow emails.
+| Workflow | Schedule (UTC) | Hosts |
+| --- | --- | --- |
+| [Render checks](https://github.com/revoltz-agency/upptime/actions/workflows/render.yml) | Hourly at minute 17 | dinetap.revoltz.cc, dinetap-by-revoltz.onrender.com, clinictap.revoltz.cc, clinictap.onrender.com, revoltz-outreach-hub.onrender.com |
+| [GitHub Pages checks](https://github.com/revoltz-agency/upptime/actions/workflows/uptime.yml) | Every five minutes | revoltz.cc, revoltz-ai.github.io |
 
-To pause, select Actions → Upptime checks → Disable workflow. To test manually, select Run workflow on the default branch. Locally use Node 22, npm ci and node check.js.
+DineTap and ClinicTap each have a DNS alias pointing to the corresponding Render host. Both addresses run together to share a wake period. Only the two verified GitHub Pages hosts qualify for frequent checks. Recheck DNS and update the host list in check.js if hosting changes.
+
+GitHub can delay or drop scheduled runs. Each run summary covers its own group. A green job means the checks finished, even if a site is down. No response bodies are published.
+
+Each workflow reads [.upptimerc.yml](.upptimerc.yml) with strict HTTP 200 and no redirects. It uses the compiled [Upptime HTTP helper and dependencies](https://github.com/upptime/uptime-monitor/tree/17c74eaa2fc19ae2eb08c8d609a70d759a487f45/dist/helpers) in vendor/upptime under the [original MIT license](LICENSE.upptime). The local wrapper runs checks concurrently and omits the stock updater, which can create issues. The token has read-only contents access. No history pushes, incident issues, notifications or Pages deployment. GitHub account preferences govern GitHub's own workflow emails.
+
+To pause, select Actions → the relevant workflow → Disable workflow. To test manually, select Run workflow on the default branch. Locally use Node 22, npm ci and either `node check.js render` or `node check.js pages`.
 
 ## Public GET snapshot
 
@@ -30,6 +39,6 @@ Leave defaults initially. If measured starts exceed the 60 second total timeout,
 
 ## Usage
 
-Standard GitHub-hosted Linux runners are [free for public repositories](https://docs.github.com/en/billing/concepts/product-billing/github-actions). Review usage before changing visibility. Five-minute checks mean up to 8,640 scheduled runs per 30 days.
+Standard GitHub-hosted Linux runners are [free for public repositories](https://docs.github.com/en/billing/concepts/product-billing/github-actions). Review usage before changing visibility. The two schedules together request 9,360 runs per 30 days.
 
-[Render Free](https://render.com/docs/free) services sleep after 15 idle minutes. Checks can prevent sleep. ClinicTap and Outreach Hub alone could use 1,440 hours in 30 days against 750 shared monthly hours. Exhaustion can suspend services. Review workspace usage and bandwidth regularly. No billing changes are required for this workflow.
+[Render Free](https://render.com/docs/free) web services sleep after 15 idle minutes. At one 15-minute wake period per hour, monitoring alone would use about 180 hours per service in 30 days. Two services sharing a workspace would use about 360 of 750 hours. Cold starts, retries, other traffic and other services can increase usage. Exhaustion can suspend services.
