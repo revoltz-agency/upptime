@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "dependencies": {
+    "js-yaml": "4.1.1",
+    "node-libcurl": "5.0.2"
+  }
+}

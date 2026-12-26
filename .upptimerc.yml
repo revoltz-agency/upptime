@@ -1,25 +1,32 @@
-# Disabled draft. See LICENSE.upptime and README.md.
+# See README.md and LICENSE.upptime.
 owner: revoltz-agency
 repo: upptime
 sites:
   - name: DineTap
     url: https://dinetap.revoltz.cc
     expectedStatusCodes: [200]
+    maxRedirects: 0
   - name: DineTap Render
     url: https://dinetap-by-revoltz.onrender.com
     expectedStatusCodes: [200]
+    maxRedirects: 0
   - name: ClinicTap Render
     url: https://clinictap.onrender.com
     expectedStatusCodes: [200]
+    maxRedirects: 0
   - name: ClinicTap
     url: https://clinictap.revoltz.cc
     expectedStatusCodes: [200]
+    maxRedirects: 0
   - name: Revoltz
     url: https://revoltz.cc
     expectedStatusCodes: [200]
+    maxRedirects: 0
   - name: Outreach Hub
     url: https://revoltz-outreach-hub.onrender.com
     expectedStatusCodes: [200]
+    maxRedirects: 0
   - name: Cinematic Preview
     url: https://revoltz-ai.github.io/revoltz-cinematic-preview/
     expectedStatusCodes: [200]
+    maxRedirects: 0
