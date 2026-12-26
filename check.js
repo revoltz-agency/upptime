@@ -27,7 +27,7 @@ async function main() {
     throw new Error('Usage: node check.js render|pages');
 
   // Only verified GitHub Pages hosts may run every five minutes.
-  const pages = new Set(['revoltz.cc', 'revoltz-ai.github.io']);
+  const pages = new Set(['revoltz.cc', 'revoltz-agency.github.io']);
   const selected = sites.filter(site =>
     pages.has(new URL(site.url).hostname) === (group === 'pages'));
   if (!selected.length) throw new Error('No sites selected for ' + group);

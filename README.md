@@ -5,7 +5,7 @@ Two read-only workflows share the same seven targets.
 | Workflow | Schedule (UTC) | Hosts |
 | --- | --- | --- |
 | [Render checks](https://github.com/revoltz-agency/upptime/actions/workflows/render.yml) | Hourly at minute 17 | dinetap.revoltz.cc, dinetap-by-revoltz.onrender.com, clinictap.revoltz.cc, clinictap.onrender.com, revoltz-outreach-hub.onrender.com |
-| [GitHub Pages checks](https://github.com/revoltz-agency/upptime/actions/workflows/uptime.yml) | Every five minutes | revoltz.cc, revoltz-ai.github.io |
+| [GitHub Pages checks](https://github.com/revoltz-agency/upptime/actions/workflows/uptime.yml) | Every five minutes | revoltz.cc, revoltz-agency.github.io |
 
 DineTap and ClinicTap each have a DNS alias pointing to the corresponding Render host. Both addresses run together to share a wake period. Only the two verified GitHub Pages hosts qualify for frequent checks. Recheck DNS and update the host list in check.js if hosting changes.
 
@@ -27,7 +27,7 @@ To pause, select Actions → the relevant workflow → Disable workflow. To test
 | clinictap.revoltz.cc | Unknown. Proxy rejected CONNECT with 403 before an origin response. Recheck from another network. |
 | revoltz.cc | 200 |
 | revoltz-outreach-hub.onrender.com | 502 twice. Render reported no-deploy on recheck. Verify deployment and routing. |
-| revoltz-ai.github.io/revoltz-cinematic-preview/ | 404. Verify the published path and owner. |
+| revoltz-ai.github.io/revoltz-cinematic-preview/ | 404. Historical address. The current preview is on revoltz-agency.github.io. |
 
 A working Outreach Hub PIN screen is healthy. Never enter a PIN or sign in. A 200 alone cannot confirm the screen renders, establish that menu items loaded, or detect transient error flashes. Check those separately in a browser with public or synthetic content only.
 
